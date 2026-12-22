@@ -9,18 +9,13 @@ This is an early pre-1.0 project with a single user: make breaking changes clean
 The toolchain is pinned in `rust-toolchain.toml`. Run workflows using `mise`:
 
 - `mise run setup`: Run once per clone. Installs the toolchain pinned in `rust-toolchain.toml` and fetches the locked dependencies.
-- `mise run check`: The required gate. Runs `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, and `cargo test`.
+- `mise run check`: The required gate, and the only one: PRs run no CI checks. Runs `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, and `cargo test`.
 - `mise run build` / `format` / `lint` / `test`: Run individual pipeline steps.
 - `cargo insta test --review`: Run snapshot tests and review modifications interactively.
 - `cargo insta accept`: Accept reviewed snapshot diffs.
 
 ## Repository profile
 
-Shared skills and agents (from aiplaybook `user/`) read repo facts only from this section; a missing required key halts the skill.
-
-- **Gate:** `mise run check`, the only gate: PRs run no CI checks
-- **Handoffs:** `handoffs/` (gitignored, primary checkout), `handoff_<YYYY_MM_DD>_<description>.md`
-- **Branch:** topic branch in a worktree, never `main`
 - **Landing:** squash, only when told to; landing a new `version` in `Cargo.toml` publishes a release
 - **Data:** this repo is public, so anyone can read every PR title, body and comment
 - **Docs:** `README.md`, `docs/design.md`, `docs/roadmap.md`
