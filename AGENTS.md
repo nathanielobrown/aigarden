@@ -14,6 +14,16 @@ The toolchain is pinned in `rust-toolchain.toml`. Run workflows using `mise`:
 - `cargo insta test --review`: Run snapshot tests and review modifications interactively.
 - `cargo insta accept`: Accept reviewed snapshot diffs.
 
+## Repository profile
+
+Shared skills and agents (from aiplaybook `user/`) read repo facts only from this section; a missing required key halts the skill.
+
+- **Gate:** `mise run check`
+- **Handoffs:** `handoffs/` (gitignored, primary checkout), `handoff_<YYYY_MM_DD>_<description>.md`
+- **Branch:** topic branch in a worktree, never `main`
+- **Landing:** squash
+- **Docs:** `README.md`, `docs/design.md`, `docs/roadmap.md`
+
 ## Branches and Pull Requests
 
 Agents work on a topic branch in a worktree and finish with a PR; never commit to `main`. Before opening a PR, invoke the `pr` skill. `docs/pull-requests.md` holds the rules for branches, stacks, CI and landing.
