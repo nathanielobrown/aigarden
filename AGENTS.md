@@ -18,15 +18,18 @@ The toolchain is pinned in `rust-toolchain.toml`. Run workflows using `mise`:
 
 Shared skills and agents (from aiplaybook `user/`) read repo facts only from this section; a missing required key halts the skill.
 
-- **Gate:** `mise run check`
+- **Gate:** `mise run check`, the only gate: PRs run no CI checks
 - **Handoffs:** `handoffs/` (gitignored, primary checkout), `handoff_<YYYY_MM_DD>_<description>.md`
 - **Branch:** topic branch in a worktree, never `main`
-- **Landing:** squash
+- **Landing:** squash, only when told to; landing a new `version` in `Cargo.toml` publishes a release
+- **Data:** this repo is public, so anyone can read every PR title, body and comment
 - **Docs:** `README.md`, `docs/design.md`, `docs/roadmap.md`
 
 ## Branches and Pull Requests
 
-Agents work on a topic branch in a worktree and finish with a PR; never commit to `main`. Before opening a PR, invoke the `pr` skill. `docs/pull-requests.md` holds the rules for branches, stacks, CI and landing.
+Use the shared `commit` and `pr` skills. They are installed from aiplaybook `user/`, not kept here; the [repository profile](#repository-profile) sets what they do in this repo.
+
+`.github/workflows/release.yml` runs on pushes to `main`. `.github/workflows/claude.yml` only answers `@claude` mentions, so don't wait on its runs. Put lasting diagrams in `docs/design.md`.
 
 ## Engineering Rules
 
